@@ -1,0 +1,93 @@
+---
+title: "ExamForge: An AI Exam Simulator Built From Your Own Study Material"
+publishedAt: "2026-11-29"
+role: "Founder · Product owner · Business analysis · Build"
+summary: "My own product. Upload a PDF, slides or up to 50 screenshots, and ExamForge pulls out the questions, checks every answer key, groups similar questions into patterns and gives you a timed exam that looks and behaves like the real test centre. It started as the simulator I used for my own DP-900 exam."
+link: "https://examforge-team-ai-1c57.vercel.app"
+tags: ["Next.js", "React", "TypeScript", "Neon", "PostgreSQL", "Row-level security", "Drizzle", "Claude API", "Gemini API", "Tauri", "Tailwind CSS", "Vercel", "GitHub Actions", "BRD / FRD / TRD", "User stories", "Product roadmap"]
+images:
+  - "/images/projects/examforge/cover-examforge.jpg"
+  - "/images/projects/examforge/exam-matching.jpg"
+  - "/images/projects/examforge/practice.jpg"
+  - "/images/projects/examforge/review.jpg"
+  - "/images/projects/examforge/home.jpg"
+---
+
+**Timeframe:** November 2026 – present · solo, my own product · live on the web, on phones and as a Windows and Mac app
+
+<StatGrid items={[
+  { value: "243", label: "questions pulled from one 146-page DP-900 practice PDF in a single build" },
+  { value: "31", label: "answer keys in that PDF found to be wrong and corrected, each with the reason" },
+  { value: "7", label: "exam-centre question types: single, multiple, true/false, yes/no grids, drop-downs, drag-and-drop matching and ordering" },
+  { value: "US$0.36", label: "AI cost to read, check and organise that whole pack" },
+]} />
+
+## The problem
+
+I was studying for Microsoft's DP-900 exam from a 146-page practice PDF. Reading questions in a PDF feels nothing like sitting the exam, and some of the printed answers were simply wrong, so I was memorising mistakes. I wanted to practise under real conditions, with a timer, the same question layouts and answers I could trust.
+
+I passed DP-900 in November 2026. The simulator I built for it became ExamForge: the same idea, for anyone and any study material.
+
+<StoryCard
+  label="The story everything else serves"
+  asA="a learner with a pile of notes, slides or screenshots,"
+  iWant="to turn them into a timed exam that looks like the real one, with answers I can trust,"
+  soThat="I know I'm ready before exam day, and I'm not learning the material's mistakes."
+/>
+
+## Documents first, then code
+
+I ran it like a client project with myself as the client. Before any code I wrote a business requirements document, functional and technical requirements, workflows, wireframes and a UX guide, plus a project plan and a roadmap that I keep up to date as the product changes. I built it in eight sprints with an AI coding assistant as my pair programmer, and each sprint came with my own learning tasks so I understand every part I ship.
+
+One requirement shaped everything: the exam must **look and behave like the test centre**. A drag-and-drop question has to be dragged, a drop-down sits inside the sentence, and a yes/no question is a grid of statements, because that is what you will see on the day.
+
+## How it works
+
+_The screenshots use sample DP-900-style questions that I wrote for this page._
+
+**1. Upload anything.** A PDF, Word or PowerPoint file, notes, or up to 50 screenshots and phone photos at once. A job queue reads it in parts, so a big file never blocks anyone else.
+
+![ExamForge home page: turn any study material into a real exam, with an example question, a pattern label and a score of 812 out of 1000](/images/projects/examforge/home.jpg)
+
+**2. ExamForge checks the answers.** Every answer key is checked again by a stronger AI model. A wrong one is corrected and labelled with the reason, and anything uncertain is marked "needs review" for the learner, never hidden. Duplicate questions are merged and similar ones are grouped into patterns, so one rule covers many questions.
+
+**3. Sit the exam.** A timer, flags, a question map and a score out of 1,000. Every question type works the way it does at the test centre.
+
+<Grid columns="2" gap="12" s={{ columns: 1 }} marginY="16">
+  <Media src="/images/projects/examforge/exam-matching.jpg" alt="Exam question 1 of 40: drag Azure services into the answer area, with the timer, flags and a question map" radius="m" enlarge border="neutral-alpha-medium" />
+  <Media src="/images/projects/examforge/exam-dropdown.jpg" alt="Exam question 2 of 40: drop-down answers inside a sentence about batch and streaming workloads" radius="m" enlarge border="neutral-alpha-medium" />
+</Grid>
+
+**4. Learn between exams.** Practice mode shows what the material said, what is actually correct and why, and the pattern to remember. The review screen lists only what you got wrong or flagged. There are also flashcards, a study sheet and an "Explain more" tutor.
+
+![Practice question marked Corrected: the PDF said Key-value, the correct answer is Graph, with the reason and the pattern Connections lead to graph](/images/projects/examforge/practice.jpg)
+
+<Grid columns="2" gap="12" s={{ columns: 1 }} marginY="16">
+  <Media src="/images/projects/examforge/review.jpg" alt="Review your answers: wrong-only filter with the chosen answer, the correct answer, the reason and the pattern" radius="m" enlarge border="neutral-alpha-medium" />
+  <Media src="/images/projects/examforge/exam-phone-dark.jpg" alt="The exam on a phone in dark mode: a yes/no statement grid with Back, Flag and Next buttons" radius="m" enlarge border="neutral-alpha-medium" />
+</Grid>
+
+## Keeping data private and the cost low
+
+Every table has row-level security, and the app connects as a limited database user, so one learner can never read another's packs or results. Sign-in has lockout after failed attempts and an optional second factor, and learners can export or delete their data, as POPIA expects.
+
+To keep it affordable, the free tier of Google's Gemini reads material first and Claude takes over when Gemini is busy, while Claude always does the answer check. Learners who don't want their material on a free tier can switch on **Private AI**, so only Claude sees it.
+
+## Owning it
+
+ExamForge is mine, built on my own time. The code is in a private repository under an all-rights-reserved licence, the terms of use say who owns the product, and the Windows and Mac installers are published from a separate public downloads page, so the source code never needs to be shared.
+
+## Built with
+
+**Next.js 16** and **React 19** with **TypeScript** and **Tailwind CSS**. **Neon** runs the **PostgreSQL** database, sign-in and file storage, with **Drizzle** for nine numbered migrations. **Claude** (Haiku and Sonnet) and the **Gemini API** do the reading and checking. **Tauri** wraps it as a Windows and Mac app, **GitHub Actions** runs the checks and builds the installers, and the site runs on **Vercel**. 167 unit tests run on every change.
+
+## What's next
+
+A closed beta, then a public launch planned for April 2027. Plans and payments come after that, through a South African payment provider.
+
+## What I learned
+
+- **"Free" has limits you only meet at scale.** Gemini's free tier kept stopping on large PDFs. Instead of choosing between free and reliable, I designed for both: free first, a paid backup, and a shared "rest" signal so every server backs off together.
+- **AI answers need tidying before they need trusting.** In one build, 7 of 15 parts failed because the AI sent a number as text or a list as a string. Now answers are tidied first and each question is checked on its own, so one bad question no longer sinks a whole part.
+- **Test as every role, not just your own.** A database rule written in the first sprint stopped admins from saving their own profile. I found it in sprint 8 and split it into separate rules for reading, adding and changing a profile.
+- **Providers change, so read the error.** A newer Claude model started refusing a setting the older one accepted. Because the error was logged clearly, the fix took one change and a test.
