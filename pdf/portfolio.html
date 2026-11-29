@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Samukelo Mngadi · Portfolio</title>
+<!--
+  Source of public/Samukelo-Mngadi-Portfolio.pdf.
+  Edit this file, then run `node pdf/build.mjs` (see pdf/README.md).
+  Keep the facts in step with src/resources/content.tsx and the case studies.
+-->
+<style>
+  @page { size: A4; margin: 13mm 14mm 13mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Inter, "Segoe UI", Arial, sans-serif; font-size: 8.6pt; line-height: 1.45; color: #1d2433; }
+  a { color: #1554b3; text-decoration: none; }
+  b, strong { font-weight: 650; color: #111827; }
+
+  /* ---------- Header band (page 1) ---------- */
+  .hero { position: relative; padding: 16px 20px 15px; border-radius: 12px; color: #fff; overflow: hidden;
+    background:
+      radial-gradient(420px 260px at 88% 10%, rgba(64,140,255,.55), transparent 70%),
+      radial-gradient(300px 200px at 70% 120%, rgba(255,122,69,.25), transparent 70%),
+      linear-gradient(135deg, #0b2a5b 0%, #0f3a7a 60%, #0b2a5b 100%); }
+  .hero::before { content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px); background-size: 14px 14px; }
+  .hero::after { content: ""; position: absolute; right: -40px; top: -60px; width: 260px; height: 260px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,.12); box-shadow: 0 0 0 30px rgba(255,255,255,.03), 0 0 0 60px rgba(255,255,255,.025); }
+  .hero-row { position: relative; z-index: 1; display: flex; gap: 16px; align-items: center; }
+  .avatar { width: 66px; height: 66px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.85); object-fit: cover; flex: none; }
+  .name { font-size: 22pt; font-weight: 750; letter-spacing: -.4px; line-height: 1.1; }
+  .role { font-size: 10.5pt; font-weight: 600; color: #9cc4ff; margin-top: 2px; }
+  .role .cert { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px; font-size: 7.6pt; font-weight: 650;
+    color: #fff; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.28); vertical-align: 1px; }
+  .contact { margin-top: 6px; font-size: 7.6pt; color: #c9d8f0; }
+  .contact a { color: #fff; }
+  .lead { position: relative; z-index: 1; margin-top: 10px; font-size: 9.4pt; color: #dbe6f7; line-height: 1.5; }
+  .lead b { color: #fff; }
+
+  /* ---------- Blocks ---------- */
+  .story { margin-top: 12px; display: grid; grid-template-columns: 62px 1fr; row-gap: 2px; padding: 9px 13px;
+    background: #eef4fd; border-left: 3px solid #1d6fe0; border-radius: 6px; }
+  .story span { font-size: 6.8pt; font-weight: 700; letter-spacing: 1.3px; color: #1d6fe0; padding-top: 1.5px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .stat { padding: 8px 10px; border: 1px solid #d6e3f5; border-radius: 7px; background: linear-gradient(180deg, #f7faff, #eef4fd); }
+  .stat .v { font-size: 14pt; font-weight: 750; color: #0f2f63; letter-spacing: -.3px; line-height: 1.15; }
+  .stat .l { font-size: 7pt; color: #4b5563; line-height: 1.35; margin-top: 2px; }
+
+  h2 { margin-top: 13px; padding-bottom: 4px; border-bottom: 1px solid #cfdcf0; font-size: 8pt; font-weight: 750; letter-spacing: 2px;
+    text-transform: uppercase; color: #1d6fe0; break-after: avoid; }
+
+  .job { display: grid; grid-template-columns: 92px 1fr; gap: 10px; margin-top: 9px; }
+  .job h3, .job .org { break-after: avoid; }
+  li { break-inside: avoid; }
+  .when { font-size: 7.4pt; color: #6b7280; padding-top: 1.5px; }
+  .job h3 { font-size: 9.6pt; font-weight: 700; color: #0f172a; }
+  .org { font-size: 8pt; color: #1d6fe0; font-weight: 550; }
+  ul { margin-top: 3px; padding-left: 12px; }
+  li { margin-top: 1.5px; }
+  li::marker { color: #1d6fe0; }
+  .new { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 99px; font-size: 6.4pt; font-weight: 750; letter-spacing: .6px;
+    color: #fff; background: #ff6a2b; vertical-align: 1.5px; }
+
+  /* ---------- Case studies ---------- */
+  .card { margin-top: 9px; padding: 10px 12px; border: 1px solid #d6e3f5; border-radius: 9px; break-inside: avoid; background: #fff; }
+  .eyebrow { font-size: 6.6pt; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #1d6fe0; }
+  .card h3 { margin-top: 2px; font-size: 10.4pt; font-weight: 720; color: #0f172a; }
+  .card p { margin-top: 3px; }
+  .card .mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 7px; }
+  .card .mini div { padding: 5px 8px; border-radius: 6px; background: #f1f6fd; }
+  .card .mini b { display: block; font-size: 11pt; color: #0f2f63; line-height: 1.15; }
+  .card .mini span { font-size: 6.8pt; color: #4b5563; }
+  .tags { margin-top: 6px; font-size: 7.2pt; color: #6b7280; }
+  .links { margin-top: 3px; font-size: 7.4pt; font-weight: 650; }
+  .feature { padding: 0; overflow: hidden; border-color: #bcd2f2; }
+  .feature .top { display: grid; grid-template-columns: 1fr 205px; }
+  .feature .body { padding: 10px 12px; }
+  .feature .shot { background: #0b2a5b url("assets/examforge-thumb.jpg") center / cover no-repeat; }
+  .feature .foot { padding: 0 12px 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 9px; }
+  .grid2 .card { margin-top: 8px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 8px; }
+  .grid3 .card { margin-top: 8px; padding: 9px 10px; font-size: 8pt; }
+  .grid3 .card h3 { font-size: 9.6pt; }
+  .grid2 .card { margin-top: 9px; }
+
+  /* ---------- Skills & tools ---------- */
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 7px; }
+  .cols3 h4 { font-size: 8.4pt; font-weight: 700; color: #0f172a; }
+  .tools { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .tool { padding: 7px 10px; border: 1px solid #d6e3f5; border-radius: 7px; break-inside: avoid; }
+  .tool:last-child { grid-column: span 2; }
+  .tool .eyebrow { margin-bottom: 2px; }
+  .lesson { margin-top: 9px; padding: 11px 14px; border-radius: 9px; border: 1px solid #c4d7f3; break-inside: avoid;
+    background: radial-gradient(240px 120px at 100% 0%, rgba(29,111,224,.12), transparent 70%), #f3f7fe; }
+  .lesson h3 { font-size: 10.4pt; font-weight: 720; color: #0f172a; margin-bottom: 3px; }
+  .page-break { break-before: page; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .step { position: relative; padding: 10px 11px 10px; border-radius: 9px; border: 1px solid #d6e3f5; overflow: hidden;
+    background: linear-gradient(180deg, #f7faff, #fff); }
+  .step .num { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: 7.6pt; font-weight: 750;
+    color: #fff; background: #1d6fe0; }
+  .step h4 { margin-top: 6px; font-size: 9.4pt; font-weight: 720; color: #0f172a; }
+  .step p { margin-top: 2px; font-size: 7.6pt; color: #4b5563; }
+  .step::after { content: ""; position: absolute; right: -18px; bottom: -18px; width: 60px; height: 60px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(29,111,224,.13), transparent 70%); }
+  .cta { margin-top: 12px; padding: 14px 18px; border-radius: 12px; color: #fff; position: relative; overflow: hidden; break-inside: avoid;
+    background: radial-gradient(300px 160px at 90% 0%, rgba(64,140,255,.55), transparent 70%), linear-gradient(135deg, #0b2a5b, #0f3a7a); }
+  .cta::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.14) 1px, transparent 1px); background-size: 14px 14px; }
+  .cta > * { position: relative; }
+  .cta h3 { font-size: 12pt; font-weight: 720; }
+  .cta p { margin-top: 3px; color: #c9d8f0; }
+  .cta a { color: #fff; font-weight: 650; }
+  .footer { margin-top: 12px; font-size: 7pt; color: #6b7280; text-align: center; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-row">
+    <img class="avatar" src="../public/images/avatar.jpg" alt="">
+    <div>
+      <div class="name">Samukelo Mngadi</div>
+      <div class="role">Business Analyst <span class="cert">Microsoft Certified: Azure Data Fundamentals (DP-900)</span></div>
+      <div class="contact">Johannesburg, South Africa · <a href="mailto:mngadisamu1@gmail.com">mngadisamu1@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/samukelo-mngadi-3913a6238">linkedin.com/in/samukelo-mngadi-3913a6238</a><br>
+        <a href="https://github.com/mngadisamu">github.com/mngadisamu</a> ·
+        <a href="https://portfolio-team-ai-1c57.vercel.app">portfolio-team-ai-1c57.vercel.app</a></div>
+    </div>
+  </div>
+  <p class="lead"><b>I turn business problems into requirements, and requirements into working products.</b> I gather requirements, map
+    processes and model data, and I build AI-assisted prototypes so stakeholders can try an idea instead of just reading about it.</p>
+</header>
+
+<div class="story">
+  <span>AS A</span><div>business analyst,</div>
+  <span>I WANT</span><div>to prototype a solution alongside the requirements,</div>
+  <span>SO THAT</span><div>stakeholders can react to something real before development starts.</div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="v">2+ yrs</div><div class="l">of business analysis at UltimetaX and MICT SETA</div></div>
+  <div class="stat"><div class="v">6</div><div class="l">products built and shipped: four AI tools in four weeks, Relay with my team, and ExamForge on my own</div></div>
+  <div class="stat"><div class="v">DP-900</div><div class="l">Microsoft Certified: Azure Data Fundamentals, passed Nov 2026</div></div>
+  <div class="stat"><div class="v">41</div><div class="l">acceptance criteria written before coding Tower</div></div>
+</div>
+
+<h2>Experience</h2>
+
+<div class="job">
+  <div class="when">Nov 2026 – Present</div>
+  <div>
+    <h3>Founder · Product owner <span class="new">NEW</span></h3>
+    <div class="org">ExamForge (own product)</div>
+    <ul>
+      <li>Turned my own DP-900 study simulator into a product: upload a PDF, slides or up to 50 screenshots and get a timed exam that behaves like the test centre.</li>
+      <li>Wrote the BRD, FRD, TRD, workflows, wireframes, project plan and roadmap first, then built it in eight sprints with an AI coding assistant, with my own learning tasks each sprint.</li>
+      <li>First real pack: 243 questions from a 146-page PDF, 31 wrong answer keys corrected with reasons, for US$0.36 in AI cost.</li>
+      <li>Row-level security on every table, Private AI for sensitive material, and a free-first AI design with a paid backup. Live on the web and as a Windows and Mac app.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="job">
+  <div class="when">Aug 2026 – Present</div>
+  <div>
+    <h3>Data Engineering Intern</h3>
+    <div class="org">CAPACITI</div>
+    <ul>
+      <li>Data Engineering Programme: data pipelines, data modelling and analytics.</li>
+      <li>CAPACITI x Clickatell AI Bootcamp (Sep–Oct 2026): built and shipped four AI projects in four weeks: #OOTD, an AI BA assistant, a sentiment analysis tool and Tower.</li>
+      <li>Tower: wrote 10 user stories with 41 acceptance criteria, measured the classifier honestly (62.7% vs a 31.7% baseline) and designed the product around that result, backed by 89 automated tests.</li>
+      <li><b>Relay (Oct 2026 – present):</b> team lead and business analyst on an internal help desk for a logistics company, built with three teammates. Wrote the requirements, designed the database rules and security, and took it live on Vercel.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="job">
+  <div class="when">Mar 2025 – Feb 2026</div>
+  <div>
+    <h3>Business Analyst Intern</h3>
+    <div class="org">MICT SETA</div>
+    <ul>
+      <li>Elicited, documented and validated business requirements, acting as the link between stakeholders and developers.</li>
+      <li>Wrote user stories with positive and negative acceptance criteria, and turned requirements into development tasks.</li>
+      <li>Mapped processes and system flows, and built ERDs and data models.</li>
+      <li>Designed wireframes in Figma and Visily, and redesigned features when stakeholder feedback showed the first solution didn’t fit, including a vague dashboard brief I reshaped after consulting other departments.</li>
+      <li>Tested what developers built (staging, UAT, demos), reported defects, retested fixes and helped plan UAT.</li>
+      <li>Worked in Scrum and Kanban: sprint planning, prioritisation, roadmaps and project plans, tracked in Microsoft Planner.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="job">
+  <div class="when">Jan 2023 – Jan 2024</div>
+  <div>
+    <h3>Business Analyst</h3>
+    <div class="org">UltimetaX</div>
+    <ul>
+      <li>Gathered, recorded and verified business needs with stakeholders, and communicated requirements clearly to developers and designers.</li>
+      <li>Built end-to-end workflows, process diagrams and ERDs for system architecture, database planning and UI development.</li>
+      <li>Wrote user stories with explicit acceptance criteria, and helped design and prototype the interfaces.</li>
+      <li>Supported UAT planning, test cases and defect tracking, and analysed system gaps and risks.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Education &amp; certification</h2>
+
+<div class="job">
+  <div class="when">Passed Nov 2026</div>
+  <div>
+    <h3>Microsoft Certified: Azure Data Fundamentals (DP-900) <span class="new">NEW</span></h3>
+    <div class="org">Microsoft</div>
+    Core data concepts, relational and non-relational data on Azure, and analytics workloads.
+  </div>
+</div>
+
+<div class="job">
+  <div class="when">Awarded Dec 2022</div>
+  <div>
+    <h3>Diploma in ICT in Business Analysis</h3>
+    <div class="org">Durban University of Technology (DUT)</div>
+    Passed all 31 modules, with 6 distinctions. Top marks: Business Analysis Project I (86%), IT Project Management (84%), Business Analysis Project II (80%), Theory of Internal Auditing II (79%), Business Fundamentals II (78%) and Financial Accounting I (75%).
+  </div>
+</div>
+
+<div class="job">
+  <div class="when">Aug 2026 – present</div>
+  <div>
+    <h3>CAPACITI: Data Engineering Programme and AI Bootcamps</h3>
+    Data Engineering from Aug 2026 · x Clickatell AI Bootcamp (28 Sep – 23 Oct): four weekly AI projects · 8-week AI Bootcamp (19 Oct – present): Relay, as team lead.
+  </div>
+</div>
+
+<h2>Case studies</h2>
+
+<div class="card feature">
+  <div class="top">
+    <div class="body">
+      <div class="eyebrow">Own product · Nov 2026 – present · Founder, product owner, business analysis, build</div>
+      <h3>ExamForge: AI exam simulator <span class="new">NEW</span></h3>
+      <p>Upload a PDF, slides or up to 50 screenshots, and ExamForge pulls out the questions, checks every answer key with a stronger AI model, merges duplicates, groups similar questions into patterns and gives a timed exam that looks and behaves like the test centre: drag-and-drop, drop-downs in the sentence, yes/no grids. Wrong keys are corrected with the reason; uncertain ones are marked for review, never hidden. It started as the simulator I used for my own DP-900 exam.</p>
+    </div>
+    <div class="shot"></div>
+  </div>
+  <div class="foot">
+    <div class="mini">
+      <div><b>243</b><span>questions from a 146-page PDF</span></div>
+      <div><b>31</b><span>wrong answer keys corrected</span></div>
+      <div><b>7</b><span>exam-centre question types</span></div>
+      <div><b>US$0.36</b><span>AI cost for the whole pack</span></div>
+    </div>
+    <div class="tags">Next.js · React · TypeScript · Neon · PostgreSQL · Row-level security · Drizzle · Claude API · Gemini API · Tauri · Vercel · GitHub Actions · BRD / FRD / TRD</div>
+    <div class="links"><a href="https://examforge-team-ai-1c57.vercel.app">Live app</a> · <a href="https://portfolio-team-ai-1c57.vercel.app/work/examforge">Full case study</a></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="eyebrow">CAPACITI AI Bootcamp · Team project · Oct 2026 – present · Team lead, business analysis, database, security and deployment</div>
+  <h3>Relay: AI help desk for a logistics company</h3>
+  <p>An internal help desk where about 350 staff send requests to HR, IT, Finance or Operations. Relay routes each one, drafts a reply that a person edits and sends, and keeps every decision in an audit log, with the rules for who may see what built into the database. Sensitive requests (harassment, self-harm, injury, security breaches) never go to the AI. One Relay now serves eight companies, each seeing only its own people and tickets.</p>
+  <div class="mini">
+    <div><b>4</b><span>departments routed to</span></div>
+    <div><b>8</b><span>companies on one Relay</span></div>
+    <div><b>15,579</b><span>past tickets loaded</span></div>
+    <div><b>39</b><span>numbered migrations</span></div>
+  </div>
+  <div class="tags">Next.js · React · TypeScript · Supabase · PostgreSQL · Row-level security · Google Gemini API · scikit-learn · Tailwind CSS · Vercel</div>
+  <div class="links"><a href="https://relay-gilt-nine.vercel.app">Live app</a> · <a href="https://github.com/mngadisamu/relay">Code</a> · <a href="https://portfolio-team-ai-1c57.vercel.app/work/relay">Full case study</a></div>
+</div>
+
+<div class="card">
+  <div class="eyebrow">AI Bootcamp · Week 4 · Business analysis, build, testing</div>
+  <h3>Tower: airline complaint triage assistant</h3>
+  <p>Reads each customer complaint, masks personal details, suggests a reason and urgency, drafts a reply with Gemini, and leaves every decision to a person. Agents work an urgency-sorted queue and escalate to a team lead; customers follow progress on a status page. Several airlines share one app with four roles and fully separate data. Guardrails reject any draft that promises refunds, compensation or timeframes.</p>
+  <div class="mini">
+    <div><b>62.7%</b><span>vs 31.7% baseline</span></div>
+    <div><b>79%</b><span>when ≥50% sure</span></div>
+    <div><b>41</b><span>acceptance criteria</span></div>
+    <div><b>89</b><span>automated tests</span></div>
+  </div>
+  <div class="tags">Python · Streamlit · scikit-learn · Gemini API · SQLite · Responsible AI · Role-based access</div>
+  <div class="links"><a href="https://airline-complaint-triage-h5gvccmt8vbmwyfhmpc2n3.streamlit.app/">Live app</a> · <a href="https://github.com/mngadisamu/airline-complaint-triage">Code</a> · <a href="https://portfolio-team-ai-1c57.vercel.app/work/tower">Full case study</a></div>
+</div>
+
+<div class="grid3">
+  <div class="card">
+    <div class="eyebrow">AI Bootcamp · Week 3 · Data analysis, build, reporting</div>
+    <h3>Sentiment analysis tool</h3>
+    <p>Upload any CSV of comments, tweets or reviews and get a cleaned dataset with a change log, sentiment scores and a written insight report. Tuned for airline complaint language.</p>
+    <div class="tags">Python · pandas · VADER · Streamlit · Plotly</div>
+    <div class="links"><a href="https://samukelo-sentiment-analysis-tool.streamlit.app/">Live app</a> · <a href="https://github.com/mngadisamu/sentiment-analysis-tool">Code</a> · <a href="https://portfolio-team-ai-1c57.vercel.app/work/sentiment-analysis-tool">Full case study</a></div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">AI Bootcamp · Week 2 · Prompt engineering, evaluation</div>
+    <h3>AI business analyst assistant</h3>
+    <p>Turns a one-line stakeholder requirement into a requirement analysis, user story, Given/When/Then acceptance criteria, test cases, clarification questions and a quality check. Built around a master prompt that forbids invented rules, then evaluated against a 7-point checklist on two real requirements.</p>
+    <div class="tags">Prompt engineering · Gemini API · React · TypeScript · Vite</div>
+    <div class="links"><a href="https://github.com/mngadisamu/ai-business-analyst-assistant">Code</a> · <a href="https://portfolio-team-ai-1c57.vercel.app/work/ai-business-analyst-assistant">Full case study</a></div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">AI Bootcamp · Week 1 · Product definition, prototyping</div>
+    <h3>#OOTD: AI personal stylist</h3>
+    <p>An AI stylist that builds outfits only from the clothes you own, for any occasion, and explains why each look works. I wrote the product definition first (screens, closet categories, styling rules), then prototyped it in Google AI Studio.</p>
+    <div class="tags">Product definition · Google AI Studio · Gemini · React · TypeScript</div>
+    <div class="links"><a href="https://github.com/mngadisamu/ootd-ai-chatbot">Code</a> · <a href="https://portfolio-team-ai-1c57.vercel.app/work/ootd">Full case study</a></div>
+  </div>
+</div>
+<div class="grid3">
+  <div class="card">
+    <div class="eyebrow">MICT SETA</div>
+    <h3>Case management system</h3>
+    <p>Took a vague “we need a dashboard” brief, consulted other departments, and redesigned it around their feedback. Wrote user stories with acceptance criteria, tested features, logged bugs and drew up a sprint roadmap.</p>
+    <div class="links"><a href="https://portfolio-team-ai-1c57.vercel.app/work/case-management-system">Full case study</a></div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">MICT SETA</div>
+    <h3>Onboarding &amp; verification platform</h3>
+    <p>Requirements for employee, supplier and beneficiary onboarding with identity (KYC/AML), address, criminal, financial, citizenship and SAQA checks, plus HR dashboards, leave and PMDS. Researched verification API integrations.</p>
+    <div class="links"><a href="https://portfolio-team-ai-1c57.vercel.app/work/onboarding-compliance-platform">Full case study</a></div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">MICT SETA</div>
+    <h3>Property management system</h3>
+    <p>Business analysis for a property management system: gathering requirements and mapping the workflows the system needed to support.</p>
+    <div class="links"><a href="https://portfolio-team-ai-1c57.vercel.app/work/property-management-system">Full case study</a></div>
+  </div>
+</div>
+
+<h2 class="page-break">How I work</h2>
+<div class="steps">
+  <div class="step"><div class="num">1</div><h4>Understand</h4><p>Talk to the people behind the request, and the people around them. A vague brief is a prompt to ask more questions.</p></div>
+  <div class="step"><div class="num">2</div><h4>Define</h4><p>User stories with positive and negative acceptance criteria, business rules, process maps and data models.</p></div>
+  <div class="step"><div class="num">3</div><h4>Prototype</h4><p>Build something real with AI so stakeholders can react to it, not just read about it.</p></div>
+  <div class="step"><div class="num">4</div><h4>Validate</h4><p>Test it, measure it honestly against a baseline, and keep a person in charge of every decision that matters.</p></div>
+</div>
+
+<h2>Skills</h2>
+<div class="cols3">
+  <div><h4>Business analysis</h4><ul>
+    <li>Requirements elicitation and validation</li><li>User stories with Given/When/Then criteria</li>
+    <li>BRD, FRD and TRD documents</li><li>Business rules and assumption logs</li>
+    <li>Process maps, system flows and journeys</li><li>ERDs and data models</li><li>Stakeholder consultation</li></ul></div>
+  <div><h4>Delivery &amp; testing</h4><ul>
+    <li>Test cases, staging, UAT and demos</li><li>Defect reporting and retesting</li>
+    <li>Scrum, Kanban and the SDLC</li><li>Sprint planning, project plans and roadmaps</li>
+    <li>Wireframes and UI concepts</li><li>Role and permission testing by hand</li></ul></div>
+  <div><h4>Building with AI &amp; data</h4><ul>
+    <li>Prompt engineering and evaluation (Gemini, Claude)</li><li>Structured AI output checked against a schema</li>
+    <li>Python, pandas, Streamlit, SQLite</li><li>scikit-learn text classification</li>
+    <li>Next.js, React, TypeScript, PostgreSQL</li><li>Row-level security and database rules</li>
+    <li>Responsible AI: human approval, guardrails</li></ul></div>
+</div>
+
+<h2>Tools I use</h2>
+<div class="tools">  <div class="tool"><div class="eyebrow">Planning &amp; delivery</div>Jira · Microsoft Planner · Word · Excel · PowerPoint</div>
+  <div class="tool"><div class="eyebrow">Design &amp; prototyping</div>Figma · Visily · Google AI Studio</div>
+  <div class="tool"><div class="eyebrow">Data &amp; analysis</div>Python · Jupyter Notebook · MySQL · SQLite · PostgreSQL · Neon · Drizzle · pandas · scikit-learn · Highcharts · Plotly · Kaggle · Google Colab</div>
+  <div class="tool"><div class="eyebrow">AI &amp; app building</div>Claude API · Gemini API · Streamlit · React · TypeScript · Vite · Node.js · Next.js · Supabase · Tailwind CSS · shadcn/ui · Resend · Tauri (desktop apps)</div>
+  <div class="tool"><div class="eyebrow">Version control, cloud &amp; hosting</div>Git · GitHub · GitHub Actions · AWS S3 · Apache · Vercel · Streamlit Community Cloud</div></div>
+
+<h2>The lesson I keep</h2>
+<div class="lesson">
+  <h3>The hardest bugs weren’t in the AI.</h3>
+  On Relay they were about who can see and change what. A manager’s list once showed people from every company, and scheduled jobs counted every company’s tickets together. On ExamForge, a database rule from the first sprint stopped admins saving their own profile. Each one only showed up when I tested as a real person would use it. So now I <b>write the rules first</b> (who may see, change and approve what, before any screen); <b>test as every role</b>, by hand, before I call a feature done; and <b>check what runs unseen</b>, because scheduled jobs skip the usual checks.
+</div>
+
+<div class="cta">
+  <h3>Open to business analyst roles and AI product work</h3>
+  <p>Based in Johannesburg, South Africa. Full case studies, screenshots and live links at
+    <a href="https://portfolio-team-ai-1c57.vercel.app">portfolio-team-ai-1c57.vercel.app</a> ·
+    <a href="mailto:mngadisamu1@gmail.com">mngadisamu1@gmail.com</a></p>
+</div>
+
+</body>
+</html>

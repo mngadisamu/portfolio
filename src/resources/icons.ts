@@ -25,6 +25,7 @@ import {
   HiOutlineUserGroup,
   HiOutlineCpuChip,
   HiOutlineRectangleGroup,
+  HiOutlineCircleStack,
 } from "react-icons/hi2";
 
 import {
@@ -71,6 +72,9 @@ import {
   SiResend,
   SiGooglecolab,
   SiShadcnui,
+  SiClaude,
+  SiDrizzle,
+  SiTauri,
 } from "react-icons/si";
 
 import { FaDiscord, FaGithub, FaLinkedin, FaX, FaThreads, FaInstagram, FaXTwitter, FaFacebook, FaPinterest, FaWhatsapp, FaReddit, FaTelegram, } from "react-icons/fa6";
@@ -152,6 +156,10 @@ export const iconLibrary: Record<string, IconType> = {
   resend: SiResend,
   googleColab: SiGooglecolab,
   shadcn: SiShadcnui,
+  claude: SiClaude,
+  drizzle: SiDrizzle,
+  tauri: SiTauri,
+  database: HiOutlineCircleStack,
 };
 
 export type IconLibrary = typeof iconLibrary;

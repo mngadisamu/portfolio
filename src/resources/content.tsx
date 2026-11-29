@@ -45,6 +45,8 @@ const tools: { title: string; items: { name: string; icon?: string }[] }[] = [
       { name: "MySQL", icon: "mysql" },
       { name: "SQLite", icon: "sqlite" },
       { name: "PostgreSQL", icon: "postgresql" },
+      { name: "Neon", icon: "database" },
+      { name: "Drizzle", icon: "drizzle" },
       { name: "pandas", icon: "pandas" },
       { name: "scikit-learn", icon: "scikitlearn" },
       { name: "Highcharts", icon: "chartLine" },
@@ -56,6 +58,7 @@ const tools: { title: string; items: { name: string; icon?: string }[] }[] = [
   {
     title: "AI & app building",
     items: [
+      { name: "Claude API", icon: "claude" },
       { name: "Gemini API", icon: "gemini" },
       { name: "Streamlit", icon: "streamlit" },
       { name: "React", icon: "react" },
@@ -67,6 +70,7 @@ const tools: { title: string; items: { name: string; icon?: string }[] }[] = [
       { name: "Tailwind CSS", icon: "tailwind" },
       { name: "shadcn/ui", icon: "shadcn" },
       { name: "Resend", icon: "resend" },
+      { name: "Tauri (desktop apps)", icon: "tauri" },
     ],
   },
   {
@@ -117,20 +121,20 @@ const home: Home = {
   image: "/images/og/home.jpg",
   label: "Home",
   title: `${person.name} – Business Analyst`,
-  description: `${person.name} is a business analyst who turns business problems into requirements, and requirements into working products. Case studies: Tower (airline complaint triage), a sentiment analysis tool, an AI BA assistant, #OOTD, Relay (a help desk I led the business analysis on) and MICT SETA systems.`,
+  description: `${person.name} is a business analyst who turns business problems into requirements, and requirements into working products. Microsoft Certified: Azure Data Fundamentals (DP-900). Case studies: ExamForge (my own AI exam simulator), Relay (a help desk I led the business analysis on), Tower (airline complaint triage), a sentiment analysis tool, an AI BA assistant, #OOTD and MICT SETA systems.`,
   headline: <>I turn business problems into requirements, and requirements into working products.</>,
   featured: {
     display: true,
     title: (
       <Row gap="12" vertical="center">
-        <strong className="ml-4">Relay</strong>{" "}
+        <strong className="ml-4">ExamForge</strong>{" "}
         <Line background="brand-alpha-strong" vert height="20" />
         <Text marginRight="4" onBackground="brand-medium">
           Featured case study
         </Text>
       </Row>
     ),
-    href: "/work/relay",
+    href: "/work/examforge",
   },
   subline: (
     <>
@@ -170,7 +174,10 @@ const about: About = {
         At UltimetaX and MICT SETA I worked between stakeholders and developers, most recently on MICT SETA’s case management, onboarding
         and verification, and property management systems. On the CAPACITI x Clickatell AI Bootcamp I
         shipped a new AI tool every week, ending with Tower, an airline complaint triage assistant
-        with 89 automated tests and a person approving every reply. Then, with three teammates, I was team lead and business analyst on Relay, a help desk for a logistics company that is now live. The thread through all of it:{" "}
+        with 89 automated tests and a person approving every reply. Then, with three teammates, I was team lead and business analyst on Relay, a help desk for a logistics company that is now live. On my own time I built
+        ExamForge, an AI exam simulator that turns any study material into a timed, test-centre
+        style exam; it started as the simulator I used to pass Microsoft’s DP-900 (Azure Data
+        Fundamentals) in November 2026. The thread through all of it:{" "}
         <strong>write down the edge cases and limits before building, and show stakeholders
         something real early.</strong>
       </>
@@ -180,6 +187,30 @@ const about: About = {
     display: true, // set to false to hide this section
     title: "Work Experience",
     experiences: [
+      {
+        company: "ExamForge (own product)",
+        timeframe: "Nov 2026 – Present",
+        role: "Founder · Product owner",
+        achievements: [
+          <>
+            Turned my own DP-900 study simulator into a product: upload a PDF, slides or up to 50
+            screenshots and get a timed exam that behaves like the test centre.
+          </>,
+          <>
+            Wrote the BRD, FRD, TRD, workflows, wireframes, project plan and roadmap first, then built
+            it in eight sprints with an AI coding assistant, with my own learning tasks each sprint.
+          </>,
+          <>
+            First real pack: 243 questions from a 146-page PDF, 31 wrong answer keys corrected with
+            reasons, for US$0.36 in AI cost.
+          </>,
+          <>
+            Row-level security on every table, Private AI for sensitive material, and a free-first AI
+            design with a paid backup. Live on the web and as a Windows and Mac app.
+          </>,
+        ],
+        images: [],
+      },
       {
         company: "CAPACITI",
         timeframe: "Aug 2026 – Present",
@@ -269,6 +300,15 @@ const about: About = {
     title: "Education & Training",
     institutions: [
       {
+        name: "Microsoft Certified: Azure Data Fundamentals (DP-900)",
+        description: (
+          <>
+            Passed November 2026. Core data concepts, relational and non-relational data on Azure,
+            and analytics workloads.
+          </>
+        ),
+      },
+      {
         name: "Durban University of Technology (DUT)",
         description: (
           <>
@@ -338,7 +378,8 @@ const about: About = {
         description: (
           <>
             Process maps and system flows · user journeys · ERDs and data models · role and
-            permission design (e.g. Tower’s four roles across separate airlines).
+            permission design (e.g. Tower’s four roles across separate airlines) · PostgreSQL
+            row-level security (Relay, ExamForge).
           </>
         ),
         tags: [],
@@ -359,7 +400,8 @@ const about: About = {
         title: "Building with AI",
         description: (
           <>
-            Prompt engineering and evaluation with Gemini · prototyping in Google AI Studio · text
+            Prompt engineering and evaluation with Gemini and Claude · structured AI output
+            checked against a schema · prototyping in Google AI Studio · text
             classification with scikit-learn (TF-IDF + logistic regression) · responsible AI: human
             approval, confidence thresholds, output guardrails, prompt-injection handling, PII
             masking.
@@ -368,6 +410,7 @@ const about: About = {
         tags: [
           { name: "Python", icon: "python" },
           { name: "scikit-learn", icon: "scikitlearn" },
+          { name: "Claude API", icon: "claude" },
           { name: "Gemini API", icon: "gemini" },
           { name: "Streamlit", icon: "streamlit" },
           { name: "React", icon: "react" },

@@ -181,9 +181,9 @@ export default function Home() {
         <StatGrid
           items={[
             { value: "2+ yrs", label: "of business analysis at UltimetaX and MICT SETA" },
-            { value: "5", label: "products built and shipped: four AI tools in four weeks, plus Relay with my team" },
+            { value: "6", label: "products built and shipped: four AI tools in four weeks, Relay with my team, and ExamForge on my own" },
+            { value: "DP-900", label: "Microsoft Certified: Azure Data Fundamentals, passed November 2026" },
             { value: "41", label: "acceptance criteria written before coding Tower" },
-            { value: "89", label: "automated tests keeping Tower honest" },
           ]}
         />
       </RevealFx>
@@ -233,7 +233,7 @@ export default function Home() {
 
       {/* Featured */}
       <Column fillWidth gap="24">
-        <SectionTitle eyebrow="Featured case study" title="Relay: an AI help desk my team took live" />
+        <SectionTitle eyebrow="Featured case study" title="ExamForge: my own AI exam simulator, live on web, phone and desktop" />
         <Projects range={[1, 1]} />
       </Column>
 
@@ -266,8 +266,9 @@ export default function Home() {
         <Column fillWidth paddingX="l" gap="16">
           <Text variant="body-default-l" onBackground="neutral-medium" wrap="balance">
             On Relay they were about who can see and change what. A manager’s list once showed people
-            from every company, and scheduled jobs counted every company’s tickets together. Each one
-            only showed up when I tested as a real person would use it. So now I work like this:
+            from every company, and scheduled jobs counted every company’s tickets together. On
+            ExamForge, a database rule from the first sprint stopped admins saving their own profile.
+            Each one only showed up when I tested as a real person would use it. So now I work like this:
           </Text>
           <Row fillWidth gap="12" wrap>
             {lessons.map((l, i) => (
